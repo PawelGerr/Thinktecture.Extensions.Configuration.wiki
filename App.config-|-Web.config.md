@@ -3,10 +3,12 @@ The configuration files are being parsed according to [MSDN: Configuration file 
 ## Limitations
 * *Web.config-inheritance* is not supported. For more information see: [ASP.NET Configuration File Hierarchy and Inheritance](https://msdn.microsoft.com/en-us/library/ms178685.aspx?f=255&MSPPError=-2147217396)
 
-## Supported elements
+## Supported sections
+The XML sections not mentioned below are not guaranteed to be supported.
 
 * [appSettings](#appsettings)
 * [connectionStrings](#connectionstrings)
+* [runtime:assemblyBinding:dependentAssembly](#runtimeassemblybindingdependentassembly)
 
 ### appSettings
 * `add`
@@ -80,4 +82,69 @@ The configuration files are being parsed according to [MSDN: Configuration file 
 </configuration>
 
 => removes all previously set connectionStrings
+```
+
+### runtime:assemblyBinding:dependentAssembly
+There may be multiple `assemblyBinding` within `runtime` and multiple `dependentAssembly` within `assemblyBinding`.
+
+* multiple `dependentAssembly`
+```
+<configuration>
+   <runtime>
+      <assemblyBinding>
+         <dependentAssembly>
+            <assemblyIdentity name="myAssembly" publicKeyToken="token" culture="neutral" />
+            <bindingRedirect oldVersion="0.0.0.0 - 2.0.0.0" newVersion="2.0.0.0" />
+         </dependentAssembly>
+         <dependentAssembly>
+            <assemblyIdentity name="myAssembly2" publicKeyToken="token2" culture="neutral2" />
+            <bindingRedirect oldVersion="1.0.0.0 - 3.0.0.0" newVersion="3.0.0.0" />
+         </dependentAssembly>
+      </assemblyBinding>
+   </runtime>
+</configuration>
+
+=> is translated to
+        "runtime:assemblyBinding:0:dependentAssembly:0:assemblyIdentity:name" = "myAssembly"
+        "runtime:assemblyBinding:0:dependentAssembly:0:assemblyIdentity:publicKeyToken" = "token"
+        "runtime:assemblyBinding:0:dependentAssembly:0:assemblyIdentity:culture" = "neutral"
+        "runtime:assemblyBinding:0:dependentAssembly:0:bindingRedirect:oldVersion" = "0.0.0.0 - 2.0.0.0"
+        "runtime:assemblyBinding:0:dependentAssembly:0:bindingRedirect:newVersion" = "2.0.0.0"
+        "runtime:assemblyBinding:0:dependentAssembly:1:assemblyIdentity:name" = "myAssembly2"
+        "runtime:assemblyBinding:0:dependentAssembly:1:assemblyIdentity:publicKeyToken" = "token2"
+        "runtime:assemblyBinding:0:dependentAssembly:1:assemblyIdentity:culture" = "neutral2"
+        "runtime:assemblyBinding:0:dependentAssembly:1:bindingRedirect:oldVersion" = "1.0.0.0 - 3.0.0.0"
+        "runtime:assemblyBinding:0:dependentAssembly:1:bindingRedirect:newVersion" = "3.0.0.0"
+```
+
+* multiple `assemblyBinding`
+```
+<configuration>
+   <runtime>
+      <assemblyBinding>
+         <dependentAssembly>
+            <assemblyIdentity name="myAssembly" publicKeyToken="token" culture="neutral" />
+            <bindingRedirect oldVersion="0.0.0.0 - 2.0.0.0" newVersion="2.0.0.0" />
+         </dependentAssembly>
+      </assemblyBinding>
+      <assemblyBinding>
+         <dependentAssembly>
+            <assemblyIdentity name="myAssembly2" publicKeyToken="token2" culture="neutral2" />
+            <bindingRedirect oldVersion="1.0.0.0 - 3.0.0.0" newVersion="3.0.0.0" />
+         </dependentAssembly>
+      </assemblyBinding>
+   </runtime>
+</configuration>
+
+=> is translated to
+        "runtime:assemblyBinding:0:dependentAssembly:0:assemblyIdentity:name" = "myAssembly"
+        "runtime:assemblyBinding:0:dependentAssembly:0:assemblyIdentity:publicKeyToken" = "token"
+        "runtime:assemblyBinding:0:dependentAssembly:0:assemblyIdentity:culture" = "neutral"
+        "runtime:assemblyBinding:0:dependentAssembly:0:bindingRedirect:oldVersion" = "0.0.0.0 - 2.0.0.0"
+        "runtime:assemblyBinding:0:dependentAssembly:0:bindingRedirect:newVersion" = "2.0.0.0"
+        "runtime:assemblyBinding:1:dependentAssembly:0:assemblyIdentity:name" = "myAssembly2"
+        "runtime:assemblyBinding:1:dependentAssembly:0:assemblyIdentity:publicKeyToken" = "token2"
+        "runtime:assemblyBinding:1:dependentAssembly:0:assemblyIdentity:culture" = "neutral2"
+        "runtime:assemblyBinding:1:dependentAssembly:0:bindingRedirect:oldVersion" = "1.0.0.0 - 3.0.0.0"
+        "runtime:assemblyBinding:1:dependentAssembly:0:bindingRedirect:newVersion" = "3.0.0.0"
 ```
