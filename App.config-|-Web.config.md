@@ -23,11 +23,12 @@ The configuration files are being parsed according to [MSDN: Configuration file 
 ```
 <configuration>
    <appSettings>
+      <add key="Key1" value="Value1" />
       <remove key="Key1" />
    </appSettings>
 </configuration>
 
-=> is translated to "appSettings:Key1" = null
+=> removes the value for "appSettings:Key1"
 ```
 
 * `clear`
@@ -39,5 +40,5 @@ The configuration files are being parsed according to [MSDN: Configuration file 
    </appSettings>
 </configuration>
 
-=> sets all previously set appSettings to null, i.e. "appSettings:Key1" = null
+=> removes all previously set appSettings, i.e. "appSettings:Key1"
 ```
