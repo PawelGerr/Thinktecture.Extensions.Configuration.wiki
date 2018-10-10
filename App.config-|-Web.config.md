@@ -6,6 +6,7 @@ The configuration files are being parsed according to [MSDN: Configuration file 
 ## Supported elements
 
 * [appSettings](#appsettings)
+* [connectionStrings](#connectionstrings)
 
 ### appSettings
 * `add`
@@ -41,4 +42,42 @@ The configuration files are being parsed according to [MSDN: Configuration file 
 </configuration>
 
 => removes all previously set appSettings, i.e. "appSettings:Key1"
+```
+
+### connectionStrings
+* `add`
+```
+<configuration>
+   <connectionStrings>
+      <add name="Name1" connectionString="ConnString1" providerName="Provider1" />
+   </connectionStrings>
+</configuration>
+
+=> is translated to 
+        "connectionStrings:Name1:connectionString" = "ConnString1"
+        "connectionStrings:Name1:providerName" = "Provider1"
+```
+
+* `remove`
+```
+<configuration>
+   <connectionStrings>
+      <add name="Name1" connectionString="ConnString1" providerName="Provider1" />
+      <remove name="Name1" />
+   </connectionStrings>
+</configuration>
+
+=> removes the values for "connectionStrings:Name1:connectionString" and "connectionStrings:Name1:providerName"
+```
+
+* `clear`
+```
+<configuration>
+   <connectionStrings>
+      <add name="Name1" connectionString="ConnString1" providerName="Provider1" />
+      <clear />
+   </connectionStrings>
+</configuration>
+
+=> removes all previously set connectionStrings
 ```
