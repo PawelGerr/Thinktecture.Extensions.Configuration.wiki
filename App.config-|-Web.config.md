@@ -1,4 +1,6 @@
-The configuration files are being parsed according to [MSDN: Configuration file schema for the .NET Framework](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/index)
+The configuration files are being parsed according to MSDN:
+* [Configuration file schema for the .NET Framework](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/index)
+* [Configuring Services Using Configuration Files](https://docs.microsoft.com/en-us/dotnet/framework/wcf/configuring-services-using-configuration-files)
 
 ## Limitations
 * *Web.config-inheritance* is not supported. For more information see: [ASP.NET Configuration File Hierarchy and Inheritance](https://msdn.microsoft.com/en-us/library/ms178685.aspx?f=255&MSPPError=-2147217396)
@@ -177,4 +179,27 @@ More information on [MSDN:Configuring Services Using Configuration Files](https:
         "system.serviceModel:services:MyService:endpoint:1:binding" = "basicHttpBinding2"
         "system.serviceModel:services:MyService:endpoint:1:contract" = "IMyService2"
         "system.serviceModel:services:MyService:endpoint:1:bindingConfiguration" = "MyBindingConfig2"
+```
+
+#### system.serviceModel:bindings
+* multiple binding types
+```
+<configuration>
+   <system.serviceModel>
+      <bindings>
+         <basicHttpBinding>
+            <binding maxBufferSize="100" maxReceiveBufferSize="200" />
+         </basicHttpBinding>
+         <netTcpBinding>
+            <binding name="MyBindingConfig" closeTimeout="00:01:00" />
+         </netTcpBinding>
+      </bindings>
+   </system.serviceModel>
+</configuration>
+
+=> is translated to
+	"system.serviceModel:bindings:basicHttpBinding:binding:0:maxBufferSize" = "100"
+	"system.serviceModel:bindings:basicHttpBinding:binding:0:maxReceiveBufferSize" = "200"
+	"system.serviceModel:bindings:netTcpBinding:binding:0:name" = "MyBindingConfig"
+	"system.serviceModel:bindings:netTcpBinding:binding:0:closeTimeout" = "00:01:00"
 ```
