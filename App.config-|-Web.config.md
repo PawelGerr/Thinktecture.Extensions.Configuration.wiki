@@ -11,8 +11,9 @@ The XML sections not mentioned below are not guaranteed to be supported.
 * [appSettings](#appsettings)
 * [connectionStrings](#connectionstrings)
 * [runtime:assemblyBinding:dependentAssembly](#runtimeassemblybindingdependentassembly)
-* [system.ServiceModel](#systemservicemodel)
-  * [system.ServiceModel:services](#systemservicemodelservices)
+* [system.serviceModel](#systemservicemodel)
+  * [system.serviceModel:services](#systemservicemodelservices)
+  * [system.serviceModel:bindings](#systemservicemodelbindings)
 
 ### appSettings
 * `add`
