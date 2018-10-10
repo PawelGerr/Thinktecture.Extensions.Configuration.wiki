@@ -9,6 +9,8 @@ The XML sections not mentioned below are not guaranteed to be supported.
 * [appSettings](#appsettings)
 * [connectionStrings](#connectionstrings)
 * [runtime:assemblyBinding:dependentAssembly](#runtimeassemblybindingdependentassembly)
+* [system.ServiceModel](#systemservicemodel)
+  * [system.ServiceModel:services](#systemservicemodelservices)
 
 ### appSettings
 * `add`
@@ -147,4 +149,31 @@ There may be multiple `assemblyBinding` within `runtime` and multiple `dependent
         "runtime:assemblyBinding:1:dependentAssembly:0:assemblyIdentity:culture" = "neutral2"
         "runtime:assemblyBinding:1:dependentAssembly:0:bindingRedirect:oldVersion" = "1.0.0.0 - 3.0.0.0"
         "runtime:assemblyBinding:1:dependentAssembly:0:bindingRedirect:newVersion" = "3.0.0.0"
+```
+### system.serviceModel
+More information on [MSDN:Configuring Services Using Configuration Files](https://docs.microsoft.com/en-us/dotnet/framework/wcf/configuring-services-using-configuration-files)
+
+#### system.serviceModel:services
+* multiple bindings
+```
+<configuration>
+   <system.serviceModel>
+      <services>
+         <service name="MyService">
+            <endpoint address="address1" binding="basicHttpBinding" contract="IMyService" bindingConfiguration="MyBindingConfig" />
+            <endpoint address="address2" binding="basicHttpBinding2" contract="IMyService2" bindingConfiguration="MyBindingConfig2" />
+         </service>
+      </services>
+   </system.serviceModel>
+</configuration>
+
+=> is translated to
+        "system.serviceModel:services:MyService:endpoint:0:address" = "address1"
+        "system.serviceModel:services:MyService:endpoint:0:binding" = "basicHttpBinding"
+        "system.serviceModel:services:MyService:endpoint:0:contract" = "IMyService"
+        "system.serviceModel:services:MyService:endpoint:0:bindingConfiguration" = "MyBindingConfig"
+        "system.serviceModel:services:MyService:endpoint:1:address" = "address2"
+        "system.serviceModel:services:MyService:endpoint:1:binding" = "basicHttpBinding2"
+        "system.serviceModel:services:MyService:endpoint:1:contract" = "IMyService2"
+        "system.serviceModel:services:MyService:endpoint:1:bindingConfiguration" = "MyBindingConfig2"
 ```
