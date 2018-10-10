@@ -159,7 +159,7 @@ More information on [MSDN:Configuring Services Using Configuration Files](https:
 <configuration>
    <system.serviceModel>
       <services>
-         <service name="MyService">
+         <service name="MyService" behaviorConfiguration=""behaviorConfig"">
             <endpoint address="address1" binding="basicHttpBinding" contract="IMyService" bindingConfiguration="MyBindingConfig" />
             <endpoint address="address2" binding="basicHttpBinding2" contract="IMyService2" bindingConfiguration="MyBindingConfig2" />
          </service>
@@ -168,6 +168,7 @@ More information on [MSDN:Configuring Services Using Configuration Files](https:
 </configuration>
 
 => is translated to
+        "system.serviceModel:services:MyService:behaviorConfiguration" = "behaviorConfig"
         "system.serviceModel:services:MyService:endpoint:0:address" = "address1"
         "system.serviceModel:services:MyService:endpoint:0:binding" = "basicHttpBinding"
         "system.serviceModel:services:MyService:endpoint:0:contract" = "IMyService"
