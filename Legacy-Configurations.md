@@ -1,12 +1,33 @@
-The configuration files are being parsed according to MSDN:
-* [Configuration file schema for the .NET Framework](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/index)
-* [Configuring Services Using Configuration Files](https://docs.microsoft.com/en-us/dotnet/framework/wcf/configuring-services-using-configuration-files)
+By using the Package `Thinktecture.Extensions.Configuration.Legacy` you can add the values from `App.config` or `Web.config` to `IConfiguration`.
+
+## Usage
+Use one of the extension methods on `IConfigurationBuilder`.
+
+```
+var config = new ConfigurationBuilder()
+                    // expecting "MyApplication.exe.config" in "bin" folder
+                    // or rather in the same folder as the entry assembly (i.e. MyApplication.exe)
+                    .AddAppConfig()
+
+                    // expecting a "Web.config" in the same folder as the entry assembly
+                    .AddWebConfig()
+
+                    // Use this overload if the convention mentioned above differ to your application
+                    .AddLegacyConfig("path/to/my/application.config")
+                    .Build();
+```
+
 
 ## Limitations
 * *Web.config-inheritance* is not supported. For more information see: [ASP.NET Configuration File Hierarchy and Inheritance](https://msdn.microsoft.com/en-us/library/ms178685.aspx?f=255&MSPPError=-2147217396)
 
 ## Supported sections
-The XML sections not mentioned below are not guaranteed to be supported.
+
+The configuration files are being parsed according to MSDN:
+* [Configuration file schema for the .NET Framework](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/index)
+* [Configuring Services Using Configuration Files](https://docs.microsoft.com/en-us/dotnet/framework/wcf/configuring-services-using-configuration-files)
+
+The XML sections not mentioned below are not guaranteed to be supported but they may :)
 
 * [appSettings](#appsettings)
 * [connectionStrings](#connectionstrings)
