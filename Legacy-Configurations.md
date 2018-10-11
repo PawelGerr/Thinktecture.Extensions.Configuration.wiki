@@ -25,7 +25,7 @@ var config = new ConfigurationBuilder()
 
 The configuration files are being parsed according to MSDN:
 * [Configuration file schema for the .NET Framework](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/index)
-* [Configuring Services Using Configuration Files](https://docs.microsoft.com/en-us/dotnet/framework/wcf/configuring-services-using-configuration-files)
+* [WCF Configuration Schema](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/wcf/)
 
 The XML sections not mentioned below are not guaranteed to be supported but they may :)
 
